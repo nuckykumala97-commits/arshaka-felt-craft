@@ -1,1 +1,1189 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arshaka Felt Craft — Kerajinan Tangan Flanel & Dekorasi Ruangan Estetis</title>
+  <meta name="description" content="Arshaka Felt Craft menghadirkan kerajinan tangan flanel 100% jahitan tangan rapi untuk dekorasi kamar, gantungan mobil, buket, dan kado spesial." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fraunces (Serif hangat & elegan) & Plus Jakarta Sans (Sans-serif ramah & bersih) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF9',
+            cream: '#F8F3EB',
+            sand: '#EFE6D8',
+            sage: {
+              DEFAULT: '#8FA89B',
+              light: '#E3ECE7',
+              dark: '#6D887A'
+            },
+            terracotta: {
+              DEFAULT: '#D97A64',
+              light: '#F8E7E2',
+              dark: '#BE614B'
+            },
+            cocoa: {
+              DEFAULT: '#4A3F35',
+              light: '#756658',
+              muted: '#9C8D7E'
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(74, 63, 53, 0.08)',
+            'card': '0 4px 20px -2px rgba(74, 63, 53, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pola tekstur lembut & garis jahitan handmade */
+    body {
+      background-color: #FFFDF9;
+      color: #4A3F35;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .stitch-border {
+      border: 2px dashed rgba(143, 168, 155, 0.65);
+    }
+
+    .stitch-border-terracotta {
+      border: 2px dashed rgba(217, 122, 100, 0.55);
+    }
+
+    .craft-pattern {
+      background-image: radial-gradient(#8FA89B 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatSlow 6s ease-in-out 1.5s infinite;
+    }
+
+    /* Custom scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFDF9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5C8B8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8FA89B;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta-light selection:text-cocoa">
+
+  <!-- Toast / Message Box (Pengganti alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-cocoa text-ivory px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 max-w-sm border border-cocoa-light/30">
+      <span class="w-7 h-7 rounded-full bg-sage flex items-center justify-center shrink-0 text-ivory">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </span>
+      <p id="toast-message" class="text-sm font-medium leading-snug">Pesan berhasil disalin!</p>
+    </div>
+  </div>
+
+  <!-- 1. HEADER & NAVIGASI STICKY -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3.5">
+        <!-- Logo & Brand -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-terracotta-light stitch-border-terracotta flex items-center justify-center transition-transform duration-300 group-hover:rotate-6">
+            <!-- Ikon Jahitan & Awan Flanel -->
+            <svg class="w-6 h-6 text-terracotta" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.5 22.5H22.5C25.2614 22.5 27.5 20.2614 27.5 17.5C27.5 14.9225 25.5493 12.8012 23.0419 12.5305C22.2565 8.80359 18.9532 6 15 6C10.5817 6 7 9.58172 7 14C7 14.2877 7.01518 14.5718 7.04478 14.8515C5.29327 15.6542 4 17.4281 4 19.5C4 21.1569 5.34315 22.5 7 22.5H9.5Z" fill="#D97A64" fill-opacity="0.22" stroke="#D97A64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 18.5H22" stroke="#4A3F35" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2.5"/>
+              <path d="M24 6L28 10M28 6L26.5 7.5" stroke="#8FA89B" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-cocoa block leading-none">Arshaka Felt Craft</span>
+            <span class="text-[11px] font-medium text-cocoa-light tracking-wide">Handmade Felt & Room Decor</span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cocoa-light">
+          <a href="#beranda" class="hover:text-terracotta transition-colors">Beranda</a>
+          <a href="#katalog" class="hover:text-terracotta transition-colors">Katalog Produk</a>
+          <a href="#custom" class="hover:text-terracotta transition-colors">Layanan Custom</a>
+          <a href="#cara-pesan" class="hover:text-terracotta transition-colors">Cara Pesan</a>
+          <a href="#tentang" class="hover:text-terracotta transition-colors">Tentang Kami</a>
+        </nav>
+
+        <!-- Tombol Cepat WhatsApp & Mobile Toggle -->
+        <div class="flex items-center gap-2.5">
+          <a href="#toko-resmi" class="hidden sm:inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-ivory text-sm font-semibold px-4 py-2.5 rounded-full transition-all shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>Pesan / Toko</span>
+          </a>
+
+          <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-cream text-cocoa hover:bg-sand transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-sand/80 space-y-2">
+        <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-cocoa hover:bg-cream">Beranda</a>
+        <a href="#katalog" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-cocoa hover:bg-cream">Katalog Produk</a>
+        <a href="#custom" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-cocoa hover:bg-cream">Layanan Custom</a>
+        <a href="#cara-pesan" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-cocoa hover:bg-cream">Cara Pesan</a>
+        <a href="#tentang" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-cocoa hover:bg-cream">Tentang Kami</a>
+        <div class="pt-2">
+          <a href="#toko-resmi" class="mobile-link w-full inline-flex justify-center items-center gap-2 bg-terracotta text-ivory text-sm font-semibold px-4 py-3 rounded-xl">
+            Hubungi WhatsApp & Marketplace
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+      <!-- Dekorasi Latar Lembut -->
+      <div class="absolute top-0 right-0 -z-10 w-80 h-80 bg-sage-light/60 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4"></div>
+      <div class="absolute bottom-0 left-0 -z-10 w-80 h-80 bg-terracotta-light/70 rounded-full blur-3xl -translate-x-1/3 translate-y-1/4"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Kolom Teks Hero -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream border border-sand text-cocoa-light text-xs sm:text-sm font-medium mb-6">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              <span>100% Kerajinan Tangan Flanel • Hangat & Penuh Cinta</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold text-cocoa leading-[1.16] tracking-tight mb-5">
+              Hadirkan Kehangatan <span class="text-terracotta italic font-semibold">Kerajinan Flanel</span> di Setiap Sudut Ruangan
+            </h1>
+
+            <p class="text-base sm:text-lg text-cocoa-light leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              Setiap helai kain flanel dipotong, diisi dakron empuk, dan dijahit tangan dengan teliti untuk mempercantik kamar buah hati, ruang kerja, maupun kado berkesan bagi orang tersayang.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta-dark text-ivory font-semibold px-7 py-3.5 rounded-full shadow-soft transition-all transform hover:-translate-y-0.5">
+                <span>Lihat Katalog</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <a href="#custom" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cream hover:bg-sand text-cocoa font-semibold px-7 py-3.5 rounded-full border border-sand transition-all">
+                <svg class="w-4 h-4 text-sage-dark" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+                <span>Pesan Custom</span>
+              </a>
+            </div>
+
+            <!-- Statistik / Kepercayaan Singkat -->
+            <div class="mt-10 pt-7 border-t border-sand grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-cocoa">100%</p>
+                <p class="text-xs sm:text-sm text-cocoa-light">Jahitan Tangan</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-cocoa">25+ Warna</p>
+                <p class="text-xs sm:text-sm text-cocoa-light">Flanel Pastel & Hangat</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-cocoa">Custom</p>
+                <p class="text-xs sm:text-sm text-cocoa-light">Bentuk & Tema Kamar</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Ilustrasi Visual Dekorasi Flanel (SVG Artistik) -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md">
+              <div class="bg-cream rounded-3xl p-5 sm:p-7 stitch-border shadow-soft relative overflow-hidden">
+                <div class="absolute inset-0 craft-pattern opacity-35"></div>
+                
+                <!-- Ilustrasi Wall Hanging Flanel Awan, Bulan, Bintang & Pelangi Pastel -->
+                <svg viewBox="0 0 400 370" class="w-full h-auto relative z-10 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Tali Gantungan -->
+                  <path d="M120 75L200 22L280 75" stroke="#8C6D53" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="200" cy="22" r="5" fill="#D97A64"/>
+                  
+                  <!-- Kayu Dowel -->
+                  <rect x="75" y="70" width="250" height="12" rx="6" fill="#C9A27E" stroke="#8C6D53" stroke-width="2"/>
+                  
+                  <!-- Benang Gantung Vertikal -->
+                  <line x1="125" y1="82" x2="125" y2="235" stroke="#B6A897" stroke-width="2" stroke-dasharray="3 3"/>
+                  <line x1="200" y1="82" x2="200" y2="295" stroke="#B6A897" stroke-width="2" stroke-dasharray="3 3"/>
+                  <line x1="275" y1="82" x2="275" y2="245" stroke="#B6A897" stroke-width="2" stroke-dasharray="3 3"/>
+
+                  <!-- Awan Flanel Utama di Tengah -->
+                  <g class="animate-float">
+                    <path d="M138 175H262C279.673 175 294 160.673 294 143C294 126.512 281.531 112.937 265.502 111.186C260.483 87.3679 239.373 69.5 214.1 69.5C185.859 69.5 162.965 92.3934 162.965 120.635C162.965 122.474 163.062 124.29 163.251 126.078C152.056 131.208 143.8 142.546 143.8 155.788C143.8 166.378 141.2 175 138 175Z" fill="#FFFDF9" stroke="#D8CEC0" stroke-width="2.5"/>
+                    <!-- Jahitan pinggir awan -->
+                    <path d="M148 168H258C272 168 286 156 286 142C286 129 275 119 260 117C255 96 236 77 214 77C190 77 171 96 171 120" stroke="#8FA89B" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 4"/>
+                    <!-- Wajah Lucu Awan -->
+                    <path d="M192 135C194 131 199 131 201 135" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M227 135C229 131 234 131 236 135" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M209 142C212 146 217 146 220 142" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round"/>
+                    <ellipse cx="187" cy="143" rx="6" ry="3.5" fill="#F2B5A7"/>
+                    <ellipse cx="241" cy="143" rx="6" ry="3.5" fill="#F2B5A7"/>
+                  </g>
+
+                  <!-- Bintang Terakota Kiri -->
+                  <g class="animate-float-delayed">
+                    <path d="M125 208L132.5 223.2L149.3 225.6L137.1 237.5L140 254.2L125 246.3L110 254.2L112.9 237.5L100.7 225.6L117.5 223.2L125 208Z" fill="#D97A64" stroke="#BE614B" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M125 215L130.5 226.2L142.8 228L133.9 236.7L136 249L125 243.2L114 249L116.1 236.7L107.2 228L119.5 226.2L125 215Z" stroke="#FFFDF9" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+                  </g>
+
+                  <!-- Bulan Sabit Sage Kanan -->
+                  <g class="animate-float">
+                    <path d="M286 214C272.5 216.2 263.5 228.8 265.7 242.3C267.9 255.8 280.5 264.8 294 262.6C285.5 269.6 273.5 271.5 263 266.2C249.8 259.6 244.5 243.5 251.1 230.3C256.4 219.8 267.5 213.8 278.8 214.2C281.2 214.2 283.6 214.1 286 214Z" fill="#8FA89B" stroke="#6D887A" stroke-width="2" stroke-linejoin="round"/>
+                  </g>
+
+                  <!-- Hati Pastel Bawah Tengah -->
+                  <g class="animate-float-delayed">
+                    <path d="M200 322C200 322 172 303.5 172 284.5C172 275.4 179.2 268 188.1 268C193.3 268 197.9 270.6 200 274.5C202.1 270.6 206.7 268 211.9 268C220.8 268 228 275.4 228 284.5C228 303.5 200 322 200 322Z" fill="#E8B89A" stroke="#C89272" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M200 314C200 314 178 299 178 284.5C178 278.5 182.5 274 188 274" stroke="#FFFDF9" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2.5 2.5"/>
+                  </g>
+                </svg>
+
+                <!-- Badge Floating di Kartu Hero -->
+                <div class="relative z-10 mt-2 bg-ivory/95 backdrop-blur-sm rounded-2xl p-3.5 border border-sand flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center font-serif font-bold">✦</span>
+                    <div>
+                      <p class="text-xs font-bold text-cocoa">Cloud & Star Wall Hanging</p>
+                      <p class="text-[11px] text-cocoa-light">Flanel Lembut + Dakron Grade A</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-terracotta bg-terracotta-light px-3 py-1.5 rounded-full">Handmade</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KEUNGGULAN ARSHAKA FELT CRAFT (Diletakkan strategis sebagai jembatan kepercayaan) -->
+    <section class="py-12 bg-cream/70 border-y border-sand">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Keunggulan 1 -->
+          <div class="bg-ivory p-6 rounded-3xl border border-sand shadow-card hover:border-sage transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-terracotta-light text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cocoa mb-1.5">100% Jahitan Tangan Rapi</h3>
+            <p class="text-sm text-cocoa-light leading-relaxed">Dikerjakan penuh ketelatenan dengan teknik tusuk feston yang rapat, kuat, dan estetis.</p>
+          </div>
+
+          <!-- Keunggulan 2 -->
+          <div class="bg-ivory p-6 rounded-3xl border border-sand shadow-card hover:border-sage transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-sage-light text-sage-dark flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cocoa mb-1.5">Flanel & Dakron Berkualitas</h3>
+            <p class="text-sm text-cocoa-light leading-relaxed">Menggunakan kain flanel lembut pilihan dan isian dakron silikon empuk yang mengembang sempurna.</p>
+          </div>
+
+          <!-- Keunggulan 3 -->
+          <div class="bg-ivory p-6 rounded-3xl border border-sand shadow-card hover:border-sage transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-terracotta-light text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cocoa mb-1.5">Bisa Request Warna & Bentuk</h3>
+            <p class="text-sm text-cocoa-light leading-relaxed">Sesuaikan palet warna pastel maupun cerah serta bentuk karakter agar selaras dengan tema ruangan.</p>
+          </div>
+
+          <!-- Keunggulan 4 -->
+          <div class="bg-ivory p-6 rounded-3xl border border-sand shadow-card hover:border-sage transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-sage-light text-sage-dark flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cocoa mb-1.5">Cocok untuk Dekorasi & Kado</h3>
+            <p class="text-sm text-cocoa-light leading-relaxed">Pilihan manis untuk hiasan kamar bayi/anak, aksesori mobil, hampers kelahiran, dan hadiah wisuda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KATALOG PRODUK (DENGAN FILTER KATEGORI & MODAL DETAIL) -->
+    <section id="katalog" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header Katalog -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Koleksi Unggulan</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-2 mb-3">Katalog Kerajinan Flanel</h2>
+          <p class="text-cocoa-light text-sm sm:text-base">
+            Pilih karya flanel favorit Anda. Klik tombol <strong>Detail</strong> untuk melihat spesifikasi ukuran dan bahan, atau pesan langsung sesuai warna pilihan.
+          </p>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div id="filter-container" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+          <button data-filter="Semua" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cocoa text-ivory shadow-sm">
+            Semua Produk
+          </button>
+          <button data-filter="Dekorasi Kamar" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream text-cocoa hover:bg-sand">
+            Dekorasi Kamar
+          </button>
+          <button data-filter="Gantungan & Aksesori" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream text-cocoa hover:bg-sand">
+            Gantungan & Aksesori
+          </button>
+          <button data-filter="Karakter & Kado" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream text-cocoa hover:bg-sand">
+            Karakter & Kado
+          </button>
+        </div>
+
+        <!-- Grid Kartu Produk -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Produk dirender via JavaScript agar terintegrasi mulus dengan Filter & Modal Detail -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BAGIAN LAYANAN CUSTOM (CUSTOM ORDER + SIMULASI & RINGKASAN PESANAN) -->
+    <section id="custom" class="py-16 sm:py-24 bg-cream border-y border-sand">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Penjelasan Keunggulan Custom -->
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-sage-dark">Layanan Pesanan Khusus</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-2 mb-4">
+              Wujudkan Dekorasi Flanel Impian Anda
+            </h2>
+            <p class="text-cocoa-light text-sm sm:text-base leading-relaxed mb-6">
+              Setiap ruangan memiliki nuansa warna tersendiri. Di Arshaka Felt Craft, Anda bebas memadukan warna kain flanel dan memilih bentuk karakter lucu yang paling pas dengan suasana hati.
+            </p>
+
+            <div class="space-y-4 mb-6">
+              <div class="flex items-start gap-3.5 bg-ivory p-4 rounded-2xl border border-sand">
+                <span class="w-8 h-8 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center shrink-0 mt-0.5 font-bold">1</span>
+                <div>
+                  <h4 class="font-bold text-sm text-cocoa">Bebas Pilih Palet Warna</h4>
+                  <p class="text-xs sm:text-sm text-cocoa-light mt-0.5">Tersedia nuansa pastel lembut (sage, dusty pink, baby blue, krem) hingga warna cerah ceria.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 bg-ivory p-4 rounded-2xl border border-sand">
+                <span class="w-8 h-8 rounded-xl bg-terracotta-light text-terracotta flex items-center justify-center shrink-0 mt-0.5 font-bold">2</span>
+                <div>
+                  <h4 class="font-bold text-sm text-cocoa">Custom Bentuk & Karakter Lucu</h4>
+                  <p class="text-xs sm:text-sm text-cocoa-light mt-0.5">Pilih kombinasi awan, bulan sabit, bintang, hati, pelangi, bunga, atau karakter hewan menggemaskan.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Catatan Rapi Layanan Custom -->
+            <div class="bg-terracotta-light/60 border border-terracotta/30 rounded-2xl p-4 flex items-start gap-3">
+              <svg class="w-5 h-5 text-terracotta shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                <strong>Catatan Layanan:</strong> Untuk menjaga kerapian hasil jahitan tangan murni, saat ini kami <strong>belum melayani custom bordir maupun ukir nama</strong> pada kain flanel.
+              </p>
+            </div>
+          </div>
+
+          <!-- Form Simulasi & Kalkulator Estimasi Custom -->
+          <div class="lg:col-span-7">
+            <div class="bg-ivory rounded-3xl p-6 sm:p-8 border border-sand shadow-soft">
+              <div class="flex items-center justify-between pb-4 mb-6 border-b border-sand">
+                <div>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold text-cocoa">Simulasi Pesanan Custom</h3>
+                  <p class="text-xs sm:text-sm text-cocoa-light">Atur preferensi Anda untuk melihat estimasi harga & membuat format pesan.</p>
+                </div>
+                <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold">PO 3–5 Hari</span>
+              </div>
+
+              <form id="custom-form" class="space-y-5">
+                <!-- Jenis Produk Custom -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="custom-type" class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-2">Jenis Kerajinan</label>
+                    <select id="custom-type" class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-sm font-medium text-cocoa focus:outline-none focus:border-terracotta">
+                      <option value="Tirai Flanel Gantung" data-price="65000">Tirai Flanel Gantung (Mulai Rp65.000)</option>
+                      <option value="Wall Hanging Kayu Dowel" data-price="55000">Wall Hanging Kayu Dowel (Mulai Rp55.000)</option>
+                      <option value="Garland Bunting Pastel" data-price="45000">Garland Bunting Pastel (Mulai Rp45.000)</option>
+                      <option value="Gantungan Spion Mobil" data-price="28000">Gantungan Spion Mobil (Mulai Rp28.000)</option>
+                      <option value="Buket / Ornamen Flanel" data-price="50000">Buket / Ornamen Flanel (Mulai Rp50.000)</option>
+                      <option value="Gantungan Kunci / Pin Set" data-price="18000">Gantungan Kunci / Pin (Mulai Rp18.000)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="custom-size" class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-2">Ukuran / Jumlah Ornamen</label>
+                    <select id="custom-size" class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-sm font-medium text-cocoa focus:outline-none focus:border-terracotta">
+                      <option value="Standar (3-4 Ornamen)" data-add="0">Standar (3–4 Ornamen) +Rp0</option>
+                      <option value="Medium (5-7 Ornamen)" data-add="15000">Medium (5–7 Ornamen) +Rp15.000</option>
+                      <option value="Besar / Lengkap (8+ Ornamen)" data-add="30000">Besar / Lengkap (8+ Ornamen) +Rp30.000</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Pilihan Tema Warna -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-2">Pilihan Palet Warna</label>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="color-theme-group">
+                    <button type="button" data-theme="Pastel Sage & Krem" class="theme-chip active flex items-center gap-2 px-3 py-2.5 rounded-2xl border-2 border-terracotta bg-terracotta-light/40 text-left text-xs font-semibold text-cocoa">
+                      <span class="w-4 h-4 rounded-full bg-[#8FA89B] border border-white shrink-0"></span>
+                      <span>Sage & Krem</span>
+                    </button>
+                    <button type="button" data-theme="Dusty Pink & Peach" class="theme-chip flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-sand bg-cream text-left text-xs font-semibold text-cocoa">
+                      <span class="w-4 h-4 rounded-full bg-[#E6A5A1] border border-white shrink-0"></span>
+                      <span>Dusty & Peach</span>
+                    </button>
+                    <button type="button" data-theme="Sky Blue & Kuning Lembut" class="theme-chip flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-sand bg-cream text-left text-xs font-semibold text-cocoa">
+                      <span class="w-4 h-4 rounded-full bg-[#9EC5DF] border border-white shrink-0"></span>
+                      <span>Sky & Butter</span>
+                    </button>
+                    <button type="button" data-theme="Terakota & Cokelat Hangat" class="theme-chip flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-sand bg-cream text-left text-xs font-semibold text-cocoa">
+                      <span class="w-4 h-4 rounded-full bg-[#D97A64] border border-white shrink-0"></span>
+                      <span>Earth Tone</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Pilihan Bentuk / Karakter -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-2">Pilih Bentuk / Karakter Favorit (Bisa lebih dari 1)</label>
+                  <div class="flex flex-wrap gap-2" id="shape-chips">
+                    <label class="cursor-pointer">
+                      <input type="checkbox" value="Awan" checked class="shape-checkbox peer sr-only">
+                      <span class="inline-block px-3.5 py-2 rounded-full text-xs font-semibold bg-cream text-cocoa border border-sand peer-checked:bg-sage peer-checked:text-ivory peer-checked:border-sage transition-all">☁️ Awan</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" value="Bintang" checked class="shape-checkbox peer sr-only">
+                      <span class="inline-block px-3.5 py-2 rounded-full text-xs font-semibold bg-cream text-cocoa border border-sand peer-checked:bg-sage peer-checked:text-ivory peer-checked:border-sage transition-all">⭐ Bintang</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" value="Bulan Sabit" class="shape-checkbox peer sr-only">
+                      <span class="inline-block px-3.5 py-2 rounded-full text-xs font-semibold bg-cream text-cocoa border border-sand peer-checked:bg-sage peer-checked:text-ivory peer-checked:border-sage transition-all">🌙 Bulan Sabit</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" value="Hati" class="shape-checkbox peer sr-only">
+                      <span class="inline-block px-3.5 py-2 rounded-full text-xs font-semibold bg-cream text-cocoa border border-sand peer-checked:bg-sage peer-checked:text-ivory peer-checked:border-sage transition-all">🤍 Hati</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" value="Pelangi" class="shape-checkbox peer sr-only">
+                      <span class="inline-block px-3.5 py-2 rounded-full text-xs font-semibold bg-cream text-cocoa border border-sand peer-checked:bg-sage peer-checked:text-ivory peer-checked:border-sage transition-all">🌈 Pelangi</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" value="Karakter Hewan Lucu" class="shape-checkbox peer sr-only">
+                      <span class="inline-block px-3.5 py-2 rounded-full text-xs font-semibold bg-cream text-cocoa border border-sand peer-checked:bg-sage peer-checked:text-ivory peer-checked:border-sage transition-all">🐻 Karakter Hewan</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Catatan Tambahan -->
+                <div>
+                  <label for="custom-notes" class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-2">Catatan Tambahan (Opsional)</label>
+                  <input type="text" id="custom-notes" placeholder="Contoh: Untuk kado lahiran bayi perempuan, minta pita warna krem..." class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-sm text-cocoa placeholder:text-cocoa-muted focus:outline-none focus:border-terracotta">
+                </div>
+
+                <!-- Kotak Ringkasan & Estimasi Harga -->
+                <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-sand">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-sand">
+                    <span class="text-xs font-bold uppercase tracking-wider text-cocoa-light">Estimasi Harga Custom</span>
+                    <span id="custom-price-display" class="font-serif text-2xl font-bold text-terracotta">Rp65.000</span>
+                  </div>
+                  <p id="custom-summary-text" class="text-xs sm:text-sm text-cocoa leading-relaxed bg-ivory p-3.5 rounded-xl border border-sand/80 font-mono">
+                    Halo Arshaka Felt Craft! Saya ingin konsultasi pesanan custom: Tirai Flanel Gantung, Ukuran Standar (3-4 Ornamen), Tema Warna Pastel Sage & Krem, Bentuk: Awan, Bintang.
+                  </p>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                    <button type="button" id="copy-custom-btn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-ivory hover:bg-sand text-cocoa font-semibold text-sm border border-sand transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      <span>Salin Ringkasan</span>
+                    </button>
+                    <a id="wa-custom-link" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-ivory font-semibold text-sm transition-colors shadow-sm">
+                      <span>Kirim ke WhatsApp</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CARA PEMESANAN & TAUTAN TOKO -->
+    <section id="cara-pesan" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Langkah Pemesanan -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Alur Pemesanan Mudah</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-2 mb-3">4 Langkah Memesan Karya Flanel</h2>
+          <p class="text-cocoa-light text-sm sm:text-base">Kami memastikan setiap pesanan diproses dengan komunikasi hangat dan pengemasan yang aman hingga ke tangan Anda.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+          <!-- Step 1 -->
+          <div class="relative bg-cream p-6 rounded-3xl border border-sand">
+            <span class="w-10 h-10 rounded-2xl bg-terracotta text-ivory font-serif font-bold text-lg flex items-center justify-center mb-4">1</span>
+            <h3 class="font-serif text-lg font-bold text-cocoa mb-2">Pilih Produk / Konsultasi</h3>
+            <p class="text-sm text-cocoa-light leading-relaxed">Pilih desain dari katalog kami atau diskusikan ide bentuk karakter dan warna ruangan Anda.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative bg-cream p-6 rounded-3xl border border-sand">
+            <span class="w-10 h-10 rounded-2xl bg-sage text-ivory font-serif font-bold text-lg flex items-center justify-center mb-4">2</span>
+            <h3 class="font-serif text-lg font-bold text-cocoa mb-2">Konfirmasi Warna & Ukuran</h3>
+            <p class="text-sm text-cocoa-light leading-relaxed">Kami akan mengonfirmasi ketersediaan warna flanel, estimasi waktu pengerjaan, dan rincian biaya.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative bg-cream p-6 rounded-3xl border border-sand">
+            <span class="w-10 h-10 rounded-2xl bg-terracotta text-ivory font-serif font-bold text-lg flex items-center justify-center mb-4">3</span>
+            <h3 class="font-serif text-lg font-bold text-cocoa mb-2">Proses Jahit Handmade</h3>
+            <p class="text-sm text-cocoa-light leading-relaxed">Pesanan dipotong dan dijahit tangan satu per satu dengan penuh ketelitian serta pengecekan kerapian.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="relative bg-cream p-6 rounded-3xl border border-sand">
+            <span class="w-10 h-10 rounded-2xl bg-sage text-ivory font-serif font-bold text-lg flex items-center justify-center mb-4">4</span>
+            <h3 class="font-serif text-lg font-bold text-cocoa mb-2">Pengiriman Aman</h3>
+            <p class="text-sm text-cocoa-light leading-relaxed">Dikemas rapi menggunakan kotak pelindung agar bentuk dakron tetap mengembang cantik saat tiba.</p>
+          </div>
+        </div>
+
+        <!-- Kanal Resmi & Marketplace -->
+        <div id="toko-resmi" class="bg-cream rounded-3xl p-7 sm:p-10 stitch-border">
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mb-2">Temukan Arshaka Felt Craft</h3>
+            <p class="text-sm sm:text-base text-cocoa-light">Checkout lebih praktis melalui marketplace favorit Anda atau konsultasi langsung via WhatsApp & Instagram.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- WhatsApp Business -->
+            <a href="https://wa.me/6281234567890?text=Halo%20Arshaka%20Felt%20Craft!%20Saya%20tertarik%20dengan%20produk%20kerajinan%20flanelnya." target="_blank" rel="noopener noreferrer" class="group bg-ivory hover:bg-sage-light/50 p-5 rounded-2xl border border-sand transition-all flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#E4F4EA] text-[#2B8A4E] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-cocoa">WhatsApp Business</p>
+                <p class="text-xs text-cocoa-light">Konsultasi & Order Cepat</p>
+              </div>
+            </a>
+
+            <!-- Shopee -->
+            <a href="https://shopee.co.id" target="_blank" rel="noopener noreferrer" class="group bg-ivory hover:bg-terracotta-light/40 p-5 rounded-2xl border border-sand transition-all flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#FDECE8] text-[#D95B38] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-cocoa">Shopee Official</p>
+                <p class="text-xs text-cocoa-light">Gratis Ongkir & Voucher</p>
+              </div>
+            </a>
+
+            <!-- TikTok Shop -->
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="group bg-ivory hover:bg-sand/70 p-5 rounded-2xl border border-sand transition-all flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cream text-cocoa flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-cocoa">TikTok Shop</p>
+                <p class="text-xs text-cocoa-light">Video Proses Jahit & Promo</p>
+              </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/arshakafeltcraft" target="_blank" rel="noopener noreferrer" class="group bg-ivory hover:bg-terracotta-light/40 p-5 rounded-2xl border border-sand transition-all flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#F9EBF2] text-[#B85483] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect width="18" height="18" x="3" y="3" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-cocoa">@arshakafeltcraft</p>
+                <p class="text-xs text-cocoa-light">Galeri Portofolio & Inspirasi</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TENTANG KAMI & FOOTER -->
+    <footer id="tentang" class="bg-cocoa text-ivory pt-14 pb-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-ivory/15">
+          <!-- Tentang Arshaka Felt Craft -->
+          <div class="md:col-span-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-terracotta/20 border border-terracotta/50 flex items-center justify-center text-terracotta-light font-serif font-bold text-lg">
+                A
+              </div>
+              <span class="font-serif text-xl font-bold text-ivory">Arshaka Felt Craft</span>
+            </div>
+            <p class="text-sm text-ivory/80 leading-relaxed max-w-md mb-4">
+              Studio kerajinan tangan flanel rumahan yang berfokus menciptakan dekorasi ruangan, gantungan aksesori, dan ornamen kado dengan sentuhan hangat, lembut, dan jahitan tangan penuh ketelitian.
+            </p>
+            <p class="text-xs text-ivory/65">
+              Lokasi Studio: Jawa Tengah, Indonesia • Pengiriman ke Seluruh Indonesia
+            </p>
+          </div>
+
+          <!-- Navigasi Cepat -->
+          <div class="md:col-span-3">
+            <h4 class="font-serif text-base font-bold text-ivory mb-4">Navigasi</h4>
+            <ul class="space-y-2.5 text-sm text-ivory/75">
+              <li><a href="#beranda" class="hover:text-terracotta-light transition-colors">Beranda</a></li>
+              <li><a href="#katalog" class="hover:text-terracotta-light transition-colors">Katalog Produk</a></li>
+              <li><a href="#custom" class="hover:text-terracotta-light transition-colors">Layanan Custom</a></li>
+              <li><a href="#cara-pesan" class="hover:text-terracotta-light transition-colors">Cara Pemesanan</a></li>
+            </ul>
+          </div>
+
+          <!-- Jam Operasional -->
+          <div class="md:col-span-3">
+            <h4 class="font-serif text-base font-bold text-ivory mb-4">Jam Operasional</h4>
+            <ul class="space-y-2 text-sm text-ivory/75">
+              <li class="flex justify-between">
+                <span>Senin – Sabtu</span>
+                <span class="font-medium text-ivory">08.00 – 17.00 WIB</span>
+              </li>
+              <li class="flex justify-between">
+                <span>Minggu & Libur</span>
+                <span class="text-ivory/60">Slow Respon</span>
+              </li>
+            </ul>
+            <div class="mt-4 inline-block px-3.5 py-1.5 rounded-full bg-ivory/10 text-xs text-sage-light">
+              ✦ Estimasi PO Custom: 3–5 Hari Kerja
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/60">
+          <p>&copy; <span id="current-year">2026</span> Arshaka Felt Craft. Dibuat dengan hangat dan jahitan tangan.</p>
+          <p>Instagram: @arshakafeltcraft</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/60 backdrop-blur-sm">
+    <div class="bg-ivory rounded-3xl max-w-xl w-full overflow-hidden border border-sand shadow-2xl transform transition-all">
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between px-6 py-4 bg-cream border-b border-sand">
+        <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-sage-dark bg-sage-light px-3 py-1 rounded-full">Kategori</span>
+        <button id="close-modal-btn" aria-label="Tutup Detail" class="p-2 rounded-full hover:bg-sand text-cocoa transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Isi Modal -->
+      <div class="p-6 sm:p-7 max-h-[82vh] overflow-y-auto">
+        <div id="modal-svg-container" class="w-full h-52 bg-cream rounded-2xl stitch-border flex items-center justify-center p-4 mb-5">
+          <!-- SVG Produk dimuat di sini -->
+        </div>
+
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+          <h3 id="modal-title" class="font-serif text-2xl font-bold text-cocoa">Nama Produk</h3>
+          <span id="modal-price" class="font-serif text-xl font-bold text-terracotta">Rp0</span>
+        </div>
+
+        <p id="modal-desc" class="text-sm text-cocoa-light leading-relaxed mb-5">
+          Deskripsi produk.
+        </p>
+
+        <div class="bg-cream rounded-2xl p-4 border border-sand space-y-2.5 text-xs sm:text-sm mb-6">
+          <div class="flex justify-between gap-4">
+            <span class="text-cocoa-light font-medium">Bahan Utama:</span>
+            <span id="modal-materials" class="text-cocoa font-semibold text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-cocoa-light font-medium">Estimasi Ukuran:</span>
+            <span id="modal-size" class="text-cocoa font-semibold text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-cocoa-light font-medium">Opsi Custom:</span>
+            <span class="text-sage-dark font-semibold text-right">Bisa Request Warna & Karakter</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta-dark text-ivory font-semibold px-5 py-3.5 rounded-2xl transition-colors">
+            <span>Pesan via WhatsApp</span>
+          </a>
+          <button type="button" id="modal-close-secondary" class="px-5 py-3.5 rounded-2xl bg-cream hover:bg-sand text-cocoa font-semibold text-sm transition-colors">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT INTERAKTIVITAS -->
+  <script>
+    // Data Katalog Produk Arshaka Felt Craft dengan Ilustrasi SVG Artistik Mandiri
+    const products = [
+      {
+        id: 'tirai-awan-bintang',
+        name: 'Tirai Flanel Awan & Bintang',
+        category: 'Dekorasi Kamar',
+        price: 'Rp65.000 – Rp95.000',
+        materials: 'Kain flanel lembut, dakron silikon, benang katun',
+        size: 'Panjang ± 90–110 cm (isi 3–5 untai)',
+        shortDesc: 'Untaian awan empuk dan bintang pastel yang menjuntai manis untuk pintu kamar, jendela, atau sudut tempat tidur bayi.',
+        fullDesc: 'Tirai flanel gantung dengan kombinasi bentuk awan lembut dan bintang-bintang kecil yang dijahit tangan rapi. Memberikan kesan hangat, tenang, dan estetis pada kamar tidur anak maupun sudut ruang baca.',
+        svg: `
+          <svg viewBox="0 0 260 190" class="w-48 h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="35" y1="22" x2="225" y2="22" stroke="#C9A27E" stroke-width="5" stroke-linecap="round"/>
+            <line x1="70" y1="22" x2="70" y2="145" stroke="#B6A897" stroke-width="1.8" stroke-dasharray="3 3"/>
+            <line x1="130" y1="22" x2="130" y2="165" stroke="#B6A897" stroke-width="1.8" stroke-dasharray="3 3"/>
+            <line x1="190" y1="22" x2="190" y2="140" stroke="#B6A897" stroke-width="1.8" stroke-dasharray="3 3"/>
+            <!-- Awan Kiri -->
+            <path d="M46 72H94C101 72 106 66 106 60C106 54 101 49 95 48C93 39 85 32 75 32C64 32 55 41 55 52C49 54 44 60 44 66C44 69 45 72 46 72Z" fill="#FFFDF9" stroke="#8FA89B" stroke-width="2"/>
+            <!-- Awan Tengah -->
+            <path d="M98 105H162C171 105 178 98 178 89C178 81 172 74 164 73C161 61 150 52 137 52C122 52 110 64 110 79C102 82 96 89 96 97C96 101 97 105 98 105Z" fill="#FFFDF9" stroke="#D97A64" stroke-width="2"/>
+            <!-- Awan Kanan -->
+            <path d="M166 70H214C221 70 226 64 226 58C226 52 221 47 215 46C213 37 205 30 195 30C184 30 175 39 175 50C169 52 164 58 164 64C164 67 165 70 166 70Z" fill="#FFFDF9" stroke="#8FA89B" stroke-width="2"/>
+            <!-- Bintang-bintang -->
+            <path d="M70 125L74 134L84 135L77 142L79 152L70 147L61 152L63 142L56 135L66 134L70 125Z" fill="#D97A64"/>
+            <path d="M130 142L135 152L146 154L138 161L140 172L130 167L120 172L122 161L114 154L125 152L130 142Z" fill="#8FA89B"/>
+            <path d="M190 120L194 129L204 130L197 137L199 147L190 142L181 147L183 137L176 130L186 129L190 120Z" fill="#E8B89A"/>
+          </svg>
+        `
+      },
+      {
+        id: 'wall-hanging-karakter',
+        name: 'Wall Hanging Karakter Lucu',
+        category: 'Dekorasi Kamar',
+        price: 'Rp55.000 – Rp85.000',
+        materials: 'Kain flanel, dakron empuk, kayu dowel alami, tali katun',
+        size: 'Lebar kayu ± 25–30 cm, tinggi ± 40 cm',
+        shortDesc: 'Hiasan dinding gantung dengan batang kayu dowel alami dan karakter flanel menggemaskan yang memperhangat dinding ruangan.',
+        fullDesc: 'Wall hanging handmade berbahan dasar flanel lembut dengan isian dakron padat dan batang kayu dowel alami yang halus. Tersedia pilihan tema bulan-bintang, pelangi pastel, maupun karakter hewan lucu. (Tanpa bordir/ukir nama).',
+        svg: `
+          <svg viewBox="0 0 260 190" class="w-48 h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M85 45L130 16L175 45" stroke="#8C6D53" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="55" y="42" width="150" height="8" rx="4" fill="#C9A27E"/>
+            <line x1="130" y1="50" x2="130" y2="155" stroke="#B6A897" stroke-width="2" stroke-dasharray="3 3"/>
+            <!-- Pelangi Flanel Pastel -->
+            <path d="M82 122C82 95.4903 103.49 74 130 74C156.51 74 178 95.4903 178 122" stroke="#D97A64" stroke-width="11" stroke-linecap="round"/>
+            <path d="M94 122C94 102.118 110.118 86 130 86C149.882 86 166 102.118 166 122" stroke="#E8B89A" stroke-width="10" stroke-linecap="round"/>
+            <path d="M106 122C106 108.745 116.745 98 130 98C143.255 98 154 108.745 154 122" stroke="#8FA89B" stroke-width="10" stroke-linecap="round"/>
+            <!-- Awan Kaki Pelangi -->
+            <circle cx="84" cy="125" r="14" fill="#FFFDF9" stroke="#D8CEC0" stroke-width="2"/>
+            <circle cx="176" cy="125" r="14" fill="#FFFDF9" stroke="#D8CEC0" stroke-width="2"/>
+            <!-- Rumbai Benang -->
+            <line x1="115" y1="132" x2="115" y2="162" stroke="#D97A64" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="130" y1="132" x2="130" y2="168" stroke="#8FA89B" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="145" y1="132" x2="145" y2="162" stroke="#D97A64" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 'garland-bunting-pastel',
+        name: 'Garland Bunting Flanel Pastel',
+        category: 'Dekorasi Kamar',
+        price: 'Rp45.000 – Rp70.000',
+        materials: 'Kain flanel 2 lapis jahit feston, pita satin / tali rami',
+        size: 'Panjang tali ± 150–200 cm (isi 7–10 bendera/bentuk)',
+        shortDesc: 'Rangkaian bendera segitiga dan ornamen hati/bintang bernuansa pastel untuk dekorasi dinding, rak buku, atau latar foto.',
+        fullDesc: 'Garland bunting flanel dua lapis dengan jahitan pinggir yang rapi sehingga tidak mudah melengkung. Sangat cantik digantung di atas ranjang bayi, meja belajar, atau sebagai pemanis dekorasi pesta kecil di rumah.',
+        svg: `
+          <svg viewBox="0 0 260 190" class="w-48 h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 45C85 95 175 95 240 45" stroke="#8C6D53" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Bendera 1 -->
+            <path d="M42 58L74 68L52 104L42 58Z" fill="#8FA89B" stroke="#6D887A" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Bendera 2 -->
+            <path d="M84 71L118 76L98 115L84 71Z" fill="#D97A64" stroke="#BE614B" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Bendera 3 -->
+            <path d="M130 77L164 73L149 115L130 77Z" fill="#E8B89A" stroke="#C89272" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Bendera 4 -->
+            <path d="M176 70L208 59L198 104L176 70Z" fill="#8FA89B" stroke="#6D887A" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Aksen Hati Kecil -->
+            <circle cx="124" cy="95" r="3" fill="#FFFDF9"/>
+            <circle cx="147" cy="94" r="3" fill="#FFFDF9"/>
+          </svg>
+        `
+      },
+      {
+        id: 'gantungan-spion-mobil',
+        name: 'Gantungan Spion Mobil Karakter',
+        category: 'Gantungan & Aksesori',
+        price: 'Rp28.000 – Rp42.000',
+        materials: 'Kain flanel lembut, dakron padat, pita satin & manik kayu',
+        size: 'Tinggi ornamen ± 8–10 cm, tali pas spion tengah',
+        shortDesc: 'Hiasan gantung spion mobil berbentuk awan, beruang lucu, atau bunga pastel yang ringan dan tidak menghalangi pandangan.',
+        fullDesc: 'Dirancang khusus dengan ukuran proporsional dan bobot super ringan agar aman digantung di spion tengah mobil tanpa menimbulkan bunyi berisik. Membawa suasana ceria di setiap perjalanan Anda.',
+        svg: `
+          <svg viewBox="0 0 260 190" class="w-48 h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tali Loop Atas -->
+            <path d="M130 18C118 18 115 48 130 62C145 48 142 18 130 18Z" stroke="#D97A64" stroke-width="2.5"/>
+            <circle cx="130" cy="65" r="5" fill="#C9A27E"/>
+            <!-- Kepala Beruang Flanel Lucu -->
+            <circle cx="102" cy="86" r="14" fill="#D5A67E" stroke="#9C724E" stroke-width="2"/>
+            <circle cx="158" cy="86" r="14" fill="#D5A67E" stroke="#9C724E" stroke-width="2"/>
+            <circle cx="102" cy="86" r="7" fill="#F3D8C1"/>
+            <circle cx="158" cy="86" r="7" fill="#F3D8C1"/>
+            <ellipse cx="130" cy="112" rx="38" ry="34" fill="#D5A67E" stroke="#9C724E" stroke-width="2"/>
+            <ellipse cx="130" cy="119" rx="16" ry="12" fill="#FFFDF9"/>
+            <circle cx="117" cy="106" r="3" fill="#4A3F35"/>
+            <circle cx="143" cy="106" r="3" fill="#4A3F35"/>
+            <ellipse cx="130" cy="115" rx="4.5" ry="3" fill="#4A3F35"/>
+            <path d="M126 121C128 124 132 124 134 121" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Pita Leher -->
+            <path d="M120 147L130 153L140 147L137 158L130 154L123 158L120 147Z" fill="#8FA89B"/>
+          </svg>
+        `
+      },
+      {
+        id: 'buket-ornamen-flanel',
+        name: 'Buket & Ornamen Hias Flanel',
+        category: 'Karakter & Kado',
+        price: 'Rp50.000 – Rp90.000',
+        materials: 'Kain flanel premium, kawat tangkai lentur, kertas wrapping & pita satin',
+        size: 'Tinggi buket ± 30–35 cm',
+        shortDesc: 'Buket bunga mawar, tulip, dan daisy dari kain flanel yang mekar selamanya—hadiah manis untuk wisuda, ulang tahun, atau hari ibu.',
+        fullDesc: 'Berbeda dari bunga segar yang mudah layu, buket flanel Arshaka Felt Craft tetap cantik disimpan bertahun-tahun sebagai kenang-kenangan. Setiap kelopak dibentuk dan dijahit satu per satu dengan perpaduan wrapping estetik.',
+        svg: `
+          <svg viewBox="0 0 260 190" class="w-48 h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Wrapping Kertas Krem -->
+            <path d="M82 78L130 165L178 78L155 66L130 76L105 66L82 78Z" fill="#EFE6D8" stroke="#C9B79C" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Bunga 1 (Terakota) -->
+            <circle cx="112" cy="64" r="16" fill="#D97A64" stroke="#BE614B" stroke-width="2"/>
+            <circle cx="112" cy="64" r="6" fill="#F8E7E2"/>
+            <!-- Bunga 2 (Krem Kuning) -->
+            <circle cx="148" cy="64" r="16" fill="#E8B89A" stroke="#C89272" stroke-width="2"/>
+            <circle cx="148" cy="64" r="6" fill="#FFFDF9"/>
+            <!-- Bunga 3 (Tengah Atas) -->
+            <circle cx="130" cy="46" r="17" fill="#E69A8D" stroke="#BE614B" stroke-width="2"/>
+            <circle cx="130" cy="46" r="6" fill="#FFFDF9"/>
+            <!-- Daun Sage -->
+            <ellipse cx="95" cy="76" rx="10" ry="5" transform="rotate(-30 95 76)" fill="#8FA89B"/>
+            <ellipse cx="165" cy="76" rx="10" ry="5" transform="rotate(30 165 76)" fill="#8FA89B"/>
+            <!-- Pita Pengikat -->
+            <path d="M116 124C122 128 138 128 144 124" stroke="#D97A64" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M130 127L120 143M130 127L140 143" stroke="#D97A64" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 'gantungan-kunci-pin',
+        name: 'Gantungan Kunci & Pin Flanel Custom',
+        category: 'Gantungan & Aksesori',
+        price: 'Rp15.000 – Rp25.000 / pcs',
+        materials: 'Kain flanel, dakron empuk, ring gantungan besi anti-karat / peniti bros',
+        size: 'Diameter / tinggi ± 5–7 cm',
+        shortDesc: 'Aksesori mungil berbentuk awan, hati, stroberi, atau karakter lucu untuk pemanis tas, pouch, kunci, maupun suvenir acara.',
+        fullDesc: 'Gantungan kunci dan pin bros flanel empuk yang ringan dan menggemaskan. Sangat cocok untuk hadiah kecil bagi sahabat, pelengkap hampers, atau suvenir acara spesial dengan pilihan warna sesuai keinginan.',
+        svg: `
+          <svg viewBox="0 0 260 190" class="w-48 h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ring Gantungan Kunci -->
+            <circle cx="130" cy="34" r="14" stroke="#9C8D7E" stroke-width="3"/>
+            <line x1="130" y1="48" x2="130" y2="66" stroke="#9C8D7E" stroke-width="2.5"/>
+            <!-- Bentuk Stroberi / Hati Flanel -->
+            <path d="M130 152C130 152 88 126 88 96C88 81 99 70 113 70C121 70 127 74 130 80C133 74 139 70 147 70C161 70 172 81 172 96C172 126 130 152 130 152Z" fill="#D97A64" stroke="#BE614B" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Jahitan Feston Pinggir -->
+            <path d="M130 143C130 143 96 121 96 96C96 85 104 77 114 77" stroke="#FFFDF9" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 3"/>
+            <!-- Daun Atas -->
+            <path d="M116 72L130 82L144 72L136 65L130 70L124 65L116 72Z" fill="#8FA89B"/>
+            <!-- Wajah Senyum Kecil -->
+            <circle cx="119" cy="103" r="2.5" fill="#4A3F35"/>
+            <circle cx="141" cy="103" r="2.5" fill="#4A3F35"/>
+            <path d="M126 109C128 112 132 112 134 109" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        `
+      }
+    ];
+
+    const WA_NUMBER = '6281234567890'; // Nomor WhatsApp placeholder yang siap diganti pemilik toko
+
+    // Fungsi Notifikasi Toast (Menggantikan alert)
+    function showToast(message) {
+      const toastBox = document.getElementById('toast-box');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toastBox.classList.remove('hidden');
+      
+      requestAnimationFrame(() => {
+        toastBox.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toastBox.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => {
+          toastBox.classList.add('hidden');
+        }, 300);
+      }, 3200);
+    }
+
+    // Render Kartu Produk berdasarkan Kategori Filter
+    function renderProducts(filterCategory = 'Semua') {
+      const grid = document.getElementById('product-grid');
+      const filtered = filterCategory === 'Semua'
+        ? products
+        : products.filter(p => p.category === filterCategory);
+
+      grid.innerHTML = filtered.map(product => {
+        const waText = encodeURIComponent(`Halo Arshaka Felt Craft! Saya ingin memesan produk "${product.name}" (${product.price}). Apakah bisa request pilihan warna?`);
+        return `
+          <article class="group bg-cream rounded-3xl border border-sand overflow-hidden shadow-card hover:shadow-soft hover:border-sage transition-all duration-300 flex flex-col">
+            <!-- Area Visual SVG -->
+            <div class="relative bg-ivory/80 p-5 flex items-center justify-center border-b border-sand/80 h-52 overflow-hidden">
+              <span class="absolute top-3.5 left-3.5 text-[11px] font-bold px-3 py-1 rounded-full bg-sage-light text-sage-dark">
+                ${product.category}
+              </span>
+              <div class="transform group-hover:scale-105 transition-transform duration-300">
+                ${product.svg}
+              </div>
+            </div>
+
+            <!-- Informasi Produk -->
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-serif text-xl font-bold text-cocoa mb-1.5 group-hover:text-terracotta transition-colors">
+                ${product.name}
+              </h3>
+              <p class="font-bold text-terracotta text-sm mb-3">${product.price}</p>
+              <p class="text-xs sm:text-sm text-cocoa-light leading-relaxed mb-4 flex-1">
+                ${product.shortDesc}
+              </p>
+
+              <!-- Bahan Utama -->
+              <div class="bg-ivory rounded-2xl p-3 border border-sand/80 mb-5">
+                <p class="text-[11px] text-cocoa-light">
+                  <strong class="text-cocoa">Bahan:</strong> ${product.materials}
+                </p>
+              </div>
+
+              <!-- Tombol Aksi -->
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="openProductModal('${product.id}')" class="px-4 py-2.5 rounded-xl bg-ivory hover:bg-sand text-cocoa text-xs sm:text-sm font-semibold border border-sand transition-colors">
+                  Detail
+                </button>
+                <a href="https://wa.me/${WA_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-ivory text-xs sm:text-sm font-semibold text-center transition-colors shadow-sm">
+                  Pesan WA
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Event Listener Tombol Filter Kategori
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-cocoa', 'text-ivory', 'shadow-sm');
+          b.classList.add('bg-cream', 'text-cocoa');
+        });
+        btn.classList.add('active', 'bg-cocoa', 'text-ivory', 'shadow-sm');
+        btn.classList.remove('bg-cream', 'text-cocoa');
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    // Modal Detail Produk
+    const productModal = document.getElementById('product-modal');
+    function openProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      document.getElementById('modal-category').textContent = product.category;
+      document.getElementById('modal-svg-container').innerHTML = product.svg;
+      document.getElementById('modal-title').textContent = product.name;
+      document.getElementById('modal-price').textContent = product.price;
+      document.getElementById('modal-desc').textContent = product.fullDesc;
+      document.getElementById('modal-materials').textContent = product.materials;
+      document.getElementById('modal-size').textContent = product.size;
+
+      const waText = encodeURIComponent(`Halo Arshaka Felt Craft! Saya ingin memesan:\n• Produk: ${product.name}\n• Estimasi Harga: ${product.price}\n\nMohon info pilihan warna yang tersedia ya.`);
+      document.getElementById('modal-wa-btn').href = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+
+      productModal.classList.remove('hidden');
+      productModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      productModal.classList.add('hidden');
+      productModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeProductModal);
+    document.getElementById('modal-close-secondary').addEventListener('click', closeProductModal);
+    productModal.addEventListener('click', (e) => {
+      if (e.target === productModal) closeProductModal();
+    });
+
+    // Interaktivitas Simulasi Pesanan Custom
+    let selectedTheme = 'Pastel Sage & Krem';
+
+    function formatRupiah(num) {
+      return 'Rp' + num.toLocaleString('id-ID');
+    }
+
+    function updateCustomOrderSummary() {
+      const typeSelect = document.getElementById('custom-type');
+      const sizeSelect = document.getElementById('custom-size');
+      const notesInput = document.getElementById('custom-notes');
+
+      const basePrice = parseInt(typeSelect.options[typeSelect.selectedIndex].dataset.price, 10) || 0;
+      const addPrice = parseInt(sizeSelect.options[sizeSelect.selectedIndex].dataset.add, 10) || 0;
+      const totalEstimate = basePrice + addPrice;
+
+      const checkedShapes = Array.from(document.querySelectorAll('.shape-checkbox:checked')).map(cb => cb.value);
+      const shapesText = checkedShapes.length > 0 ? checkedShapes.join(', ') : 'Awan & Bintang (Standar)';
+      const notesText = notesInput.value.trim();
+
+      document.getElementById('custom-price-display').textContent = formatRupiah(totalEstimate);
+
+      let summary = `Halo Arshaka Felt Craft! Saya ingin konsultasi pesanan custom:\n` +
+        `• Jenis: ${typeSelect.value}\n` +
+        `• Ukuran: ${sizeSelect.value}\n` +
+        `• Palet Warna: ${selectedTheme}\n` +
+        `• Bentuk/Karakter: ${shapesText}\n` +
+        `• Estimasi Awal: ${formatRupiah(totalEstimate)}`;
+
+      if (notesText) {
+        summary += `\n• Catatan: ${notesText}`;
+      }
+
+      document.getElementById('custom-summary-text').textContent = summary;
+      document.getElementById('wa-custom-link').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(summary)}`;
+    }
+
+    // Event Listener Pilihan Palet Warna Custom
+    document.querySelectorAll('.theme-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.theme-chip').forEach(c => {
+          c.classList.remove('active', 'border-2', 'border-terracotta', 'bg-terracotta-light/40');
+          c.classList.add('border', 'border-sand', 'bg-cream');
+        });
+        chip.classList.add('active', 'border-2', 'border-terracotta', 'bg-terracotta-light/40');
+        chip.classList.remove('border', 'border-sand', 'bg-cream');
+        selectedTheme = chip.dataset.theme;
+        updateCustomOrderSummary();
+      });
+    });
+
+    document.getElementById('custom-type').addEventListener('change', updateCustomOrderSummary);
+    document.getElementById('custom-size').addEventListener('change', updateCustomOrderSummary);
+    document.getElementById('custom-notes').addEventListener('input', updateCustomOrderSummary);
+    document.querySelectorAll('.shape-checkbox').forEach(cb => {
+      cb.addEventListener('change', updateCustomOrderSummary);
+    });
+
+    // Tombol Salin Ringkasan Custom (Menggunakan document.execCommand('copy') agar aman di semua lingkungan)
+    document.getElementById('copy-custom-btn').addEventListener('click', () => {
+      const textToCopy = document.getElementById('custom-summary-text').textContent;
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = textToCopy;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.opacity = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Ringkasan pesanan custom berhasil disalin!');
+      } catch (err) {
+        showToast('Silakan salin teks ringkasan secara manual.');
+      }
+      document.body.removeChild(tempTextarea);
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts('Semua');
+      updateCustomOrderSummary();
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
